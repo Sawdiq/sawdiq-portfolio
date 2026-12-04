@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+:root,
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  /* Core surfaces */
+  --background: #0A0B0E;
+  --surface: #111318;
+  --surface-hover: #161922;
+
+  /* Hairline borders */
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+
+  /* Typography */
+  --foreground: #F5F7FA;
+  --foreground-secondary: #9CA3AF;
+  --muted: #828B9A;
+
+  /* Electric indigo accent */
+  --accent: #6366F1;
+  --accent-text: #818CF8;
+  --accent-hover: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --accent-border: rgba(99, 102, 241, 0.28);
+  --accent-foreground: #FFFFFF;
+
+  /* Supporting editorial tokens */
+  --glass: rgba(10, 11, 14, 0.78);
+  --selection-bg: rgba(99, 102, 241, 0.28);
+  --status-positive: #10B981;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Refined editorial paper-white surfaces */
+  --background: #F8F9FB;
+  --surface: #FFFFFF;
+  --surface-hover: #F1F3F7;
+
+  /* Hairline borders */
+  --border: rgba(15, 23, 42, 0.09);
+  --border-hover: rgba(15, 23, 42, 0.18);
+
+  /* Typography (WCAG AA >= 4.5:1) */
+  --foreground: #0F172A;
+  --foreground-secondary: #475569;
+  --muted: #58667A;
+
+  /* Indigo accent */
+  --accent: #4F46E5;
+  --accent-text: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-soft: rgba(79, 70, 229, 0.09);
+  --accent-border: rgba(79, 70, 229, 0.22);
+  --accent-foreground: #FFFFFF;
+
+  /* Supporting editorial tokens */
+  --glass: rgba(248, 249, 251, 0.84);
+  --selection-bg: rgba(79, 70, 229, 0.18);
+  --status-positive: #047857;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-glass: var(--glass);
+  --color-status-positive: var(--status-positive);
+
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--selection-bg);
+    color: var(--foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
